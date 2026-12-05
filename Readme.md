@@ -6,7 +6,7 @@
 
 Source: `config/corne_choc_pro.keymap`. The picture is redrawn on every push
 to `main` that changes it; firmware for both halves is under
-[Releases](../../releases/latest). Working notes for editing are in `CLAUDE.md`.
+[Releases](../../releases/latest). Working notes for editing (any coding agent) are in `AGENTS.md`.
 
 The rest of this file is Keebart's upstream readme.
 

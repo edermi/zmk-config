@@ -1,0 +1,49 @@
+# zmk-config
+
+Michael's ZMK config for the Keebart **Corne Choc Pro BT, 6-column** (board `corne_choc_pro`, left half = central with ZMK Studio, Sharp memory display shield `sharp_mip`). Fork of `Keebart/zmk-config`; the other keyboards in it are Keebart's and stay untouched so upstream merges stay clean. `CLAUDE.md` is a symlink to this file; edit this one.
+
+## First: is everything current?
+
+Before changing the keymap, check and update first (own commit, before the keymap change):
+
+```sh
+git pull --rebase
+git fetch -q https://github.com/Keebart/zmk-config main && git log --oneline HEAD..FETCH_HEAD
+gh release view -R zmkfirmware/zmk --json tagName -q .tagName
+gh release view -R actions/download-artifact --json tagName -q .tagName
+```
+
+- Keebart commits listed: `git merge FETCH_HEAD`. On a conflict in `config/corne_choc_pro.keymap` keep Michael's side and port Keebart's change by hand only if it is a fix.
+- ZMK: compare with `revision:` in `config/west.yml` and the `@v…` of the reusable workflow in `.github/workflows/build.yml`; both always name the same version. A new ZMK release usually needs Keebart's board definitions ported (ZMK `main` is on Zephyr 4.1); if Keebart hasn't done that upstream yet, tell Michael instead of porting `boards/` yourself. Unreleased ZMK `main` is never used.
+- `actions/download-artifact` major in `build.yml`: bump to the latest. keymap-drawer is unpinned (always latest).
+
+## What to edit
+
+- Keymap: `config/corne_choc_pro.keymap`. The only one that is built (`build.yaml`).
+- Settings (sleep, RGB, name …): `config/corne_choc_pro.conf`.
+- Never `boards/`: Keebart's hardware definitions. The `.keymap` copies there are board defaults that `config/` overrides.
+- Check behaviors and syntax against zmk.dev for the pinned ZMK version, not newer ZMK or QMK.
+- Key positions (combos, `hold-trigger-key-positions`): index into a layer's `bindings`, 46 keys. Row 0 is 0–13 (6, 7 are the inner keys MUTE/PP), row 1 is 14–27 (20, 21 inner), row 2 is 28–39, thumbs 40–45. `keymap-drawer/corne_choc_pro.yaml` lists them in order.
+- Keep the ASCII comment above each layer's `bindings` in step with the bindings.
+
+## Check before committing
+
+keymap-drawer parses the keymap as devicetree and catches syntax slips; render it and look at the result:
+
+```sh
+uvx --python 3.13 --from keymap-drawer keymap -c keymap_drawer.config.yaml parse -z config/corne_choc_pro.keymap > /tmp/kd.yaml
+uvx --python 3.13 --from keymap-drawer keymap -c keymap_drawer.config.yaml draw -j config/corne_choc_pro.json /tmp/kd.yaml > /tmp/kd.svg
+```
+
+Python 3.13 matters: under 3.11 uv resolves an old keymap-drawer that crashes on current tree-sitter. This does not compile: a bad behavior or a missing include only fails in the CI build. Workflow edits: `uvx --from actionlint-py actionlint .github/workflows/*.yml`.
+
+## Git flow
+
+1. The agent commits on `main`; Michael pushes (agents have no push access).
+2. **Build ZMK firmware** (~4 min) builds both halves; on `main` it publishes a release `fw-<date>-<sha>` with the `.uf2` files. Older releases are the rollback.
+3. **Draw keymap** commits `keymap-drawer/corne_choc_pro.svg` + `.yaml` back to `main` when the keymap changes, hence `git pull --rebase` first.
+4. Follow up with `gh run list -L 3` and `gh run view <id> --log-failed`.
+
+Flash: right half first, then left (double-tap reset, copy the `.uf2`). Bootloader key: NUMBER layer (hold the left `&mo 1` thumb), bottom row `BOOT`.
+
+ZMK Studio edits are stored on the keyboard and override the flashed keymap. After flashing a changed keymap, use **Restore Stock Settings** in Studio, else the old layout stays. Something tried in Studio is written into the `.keymap` here by hand; Studio cannot export it.
