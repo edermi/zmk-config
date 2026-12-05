@@ -1,0 +1,19 @@
+name: Draw keymap
+on:
+  push:
+    branches: [main]
+    paths:
+      - config/corne_choc_pro.keymap
+      - config/corne_choc_pro.json
+      - keymap_drawer.config.yaml
+      - .github/workflows/draw.yml
+  workflow_dispatch:
+
+jobs:
+  draw:
+    permissions:
+      contents: write
+    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@main
+    with:
+      keymap_patterns: config/corne_choc_pro.keymap
+      fail_on_error: true

@@ -4,3 +4,26 @@ on: [push, pull_request, workflow_dispatch]
 jobs:
   build:
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
+
+  # Every build of main becomes a release, so a known-good firmware stays
+  # downloadable after the 90-day artifact expiry (roll back = flash an older one).
+  release:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: firmware
+          path: firmware
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="fw-$(date -u +%Y%m%d-%H%M)-${GITHUB_SHA::7}"
+          gh release create "$tag" firmware/* --target "$GITHUB_SHA" --latest \
+            --title "$tag" \
+            --notes "Built from ${GITHUB_SHA}. Flash the right half first, then the left. Layout: https://github.com/${GITHUB_REPOSITORY}/blob/main/keymap-drawer/corne_choc_pro.svg"

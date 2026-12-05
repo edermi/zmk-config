@@ -1,5 +1,15 @@
 # Keebart ZMK Firmware
 
+## My layout (Corne Choc Pro BT, 6-column)
+
+![Keymap](keymap-drawer/corne_choc_pro.svg)
+
+Source: `config/corne_choc_pro.keymap`. The picture is redrawn on every push
+to `main` that changes it; firmware for both halves is under
+[Releases](../../releases/latest). Working notes for editing are in `CLAUDE.md`.
+
+The rest of this file is Keebart's upstream readme.
+
 This repository contains the ZMK firmware configuration for Keebart wireless
 split keyboards. It includes board definitions, default keymaps, ZMK Studio
 support, Sharp Memory-in-Pixel display support, RGB underglow, and GitHub

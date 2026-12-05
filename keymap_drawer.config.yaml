@@ -1,0 +1,5 @@
+parse_config:
+  raw_binding_map:
+    "&sys_reset": RESET
+    "&bootloader": BOOT
+    "&studio_unlock": STUDIO
