@@ -1,6 +1,6 @@
 # zmk-config
 
-Michael's ZMK config for the Keebart **Corne Choc Pro BT, 6-column** (board `corne_choc_pro`, left half = central with ZMK Studio, Sharp memory display shield `sharp_mip`). Fork of `Keebart/zmk-config`; the other keyboards in it are Keebart's and stay untouched so upstream merges stay clean. `CLAUDE.md` is a symlink to this file; edit this one.
+Michael's ZMK config for the Keebart **Corne Choc Pro BT, 6-column** (board `corne_choc_pro`, left half = central, Sharp memory display shield `sharp_mip`). Fork of `Keebart/zmk-config`; the other keyboards in it are Keebart's and stay untouched so upstream merges stay clean. `CLAUDE.md` is a symlink to this file; edit this one.
 
 ## First: is everything current?
 
@@ -41,9 +41,9 @@ Python 3.13 matters: under 3.11 uv resolves an old keymap-drawer that crashes on
 
 1. The agent commits on `main`; Michael pushes (agents have no push access).
 2. **Build ZMK firmware** (~4 min) builds both halves; on `main` it publishes a release `fw-<date>-<sha>` with the `.uf2` files. Older releases are the rollback.
-3. **Draw keymap** commits `keymap-drawer/corne_choc_pro.svg` + `.yaml` back to `main` when the keymap changes, hence `git pull --rebase` first.
+3. **Draw keymap** commits `keymap-drawer/corne_choc_pro.svg` + `.yaml` back to `main` when the keymap changes, so local `main` is behind after every push: the agent runs `git pull --rebase` itself before its next commit (step one above).
 4. Follow up with `gh run list -L 3` and `gh run view <id> --log-failed`.
 
 Flash: right half first, then left (double-tap reset, copy the `.uf2`). Bootloader key: NUMBER layer (hold the left `&mo 1` thumb), bottom row `BOOT`.
 
-ZMK Studio edits are stored on the keyboard and override the flashed keymap. After flashing a changed keymap, use **Restore Stock Settings** in Studio, else the old layout stays. Something tried in Studio is written into the `.keymap` here by hand; Studio cannot export it.
+ZMK Studio is off by decision (`CONFIG_ZMK_STUDIO=n` in the `.conf`, no Studio snippet in `build.yaml`, no `&studio_unlock` key): Michael describes changes, the agent edits the `.keymap`. With Studio on, runtime edits would be saved on the keyboard and override every flashed keymap. Keebart merges that re-add Studio to `build.yaml` or the keymap get it taken out again.
