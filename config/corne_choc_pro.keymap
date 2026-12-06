@@ -20,6 +20,19 @@
 };
 
 / {
+    behaviors {
+        // Tap = the letter, hold = its umlaut (Shift + hold = capital umlaut).
+        // tap-preferred: fast typing rolls stay letters; quick-tap: tap then hold repeats the letter.
+        hold_umlaut: hold_umlaut {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&kp>;
+        };
+    };
+
     macros {
         // ^ ` ~ are dead keys on macOS German: send a space after them to get the character itself.
         de_caret: de_caret {
@@ -45,15 +58,15 @@
         default_layer {
             display-name = "QWERTZ";
 
-            // ----------------------------------------------------------------------------------------------
-            // |  TAB |  Q  |  W  |  E  |  R  |  T  |  MUTE |  PP   |  Z  |  U   |  I  |  O  |  P  | BSPC |
-            // | CTRL |  A  |  S  |  D  |  F  |  G  |  LALT |  RALT |  H  |  J   |  K  |  L  |  Ö  |  Ä   |
+            // ------------------------------------------------------------------------ X/y: tap X, hold y ----
+            // |  TAB |  Q  |  W  |  E  |  R  |  T  |  MUTE |  PP   |  Z  | U/ü  |  I  | O/ö |  P  | BSPC |
+            // | CTRL | A/ä |  S  |  D  |  F  |  G  |  LALT |  RALT |  H  |  J   |  K  |  L  |  ?  |  !   |
             // | SHFT |  Y  |  X  |  C  |  V  |  B  |               |  N  |  M   |  ,  |  .  |  -  | ESC  |
             //                    | GUI | NUM | SPC |               | ENT | SYM  | ALT |
 
             bindings = <
-&kp TAB    &kp DE_Q  &kp DE_W  &kp DE_E  &kp DE_R  &kp DE_T   &kp C_MUTE  &kp C_PP  &kp DE_Z  &kp DE_U  &kp DE_I      &kp DE_O    &kp DE_P         &kp BSPC
-&kp LCTRL  &kp DE_A  &kp DE_S  &kp DE_D  &kp DE_F  &kp DE_G   &kp LALT    &kp RALT  &kp DE_H  &kp DE_J  &kp DE_K      &kp DE_L    &kp DE_O_UMLAUT  &kp DE_A_UMLAUT
+&kp TAB    &kp DE_Q  &kp DE_W  &kp DE_E  &kp DE_R  &kp DE_T   &kp C_MUTE  &kp C_PP  &kp DE_Z  &hold_umlaut DE_U_UMLAUT DE_U  &kp DE_I      &hold_umlaut DE_O_UMLAUT DE_O    &kp DE_P         &kp BSPC
+&kp LCTRL  &hold_umlaut DE_A_UMLAUT DE_A  &kp DE_S  &kp DE_D  &kp DE_F  &kp DE_G   &kp LALT    &kp RALT  &kp DE_H  &kp DE_J  &kp DE_K      &kp DE_L    &kp DE_QUESTION  &kp DE_EXCL
 &kp LSHFT  &kp DE_Y  &kp DE_X  &kp DE_C  &kp DE_V  &kp DE_B                         &kp DE_N  &kp DE_M  &kp DE_COMMA  &kp DE_DOT  &kp DE_MINUS     &kp ESC
                                &kp LGUI  &mo 1     &kp SPACE                        &kp RET   &mo 2     &kp RALT
             >;

@@ -1,7 +1,52 @@
 layout: {zmk_keyboard: corne_choc_pro, layout_name: default_layout}
 layers:
-  QWERTZ: [TAB, Q, W, E, R, T, MUTE, PP, Z, U, I, O, P, BSPC, LCTRL, A, S, D, F, G, LALT, RALT, H, J, K, L, ö, ä, LSHFT, Y, X, C, V, B, N, M, ',', ., '-', ESC, LGUI,
-    NUMBER, SPACE, RET, SYMBOL, RALT]
+  QWERTZ:
+  - TAB
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - MUTE
+  - PP
+  - Z
+  - {t: U, h: ü}
+  - I
+  - {t: O, h: ö}
+  - P
+  - BSPC
+  - LCTRL
+  - {t: A, h: ä}
+  - S
+  - D
+  - F
+  - G
+  - LALT
+  - RALT
+  - H
+  - J
+  - K
+  - L
+  - '?'
+  - '!'
+  - LSHFT
+  - Y
+  - X
+  - C
+  - V
+  - B
+  - N
+  - M
+  - ','
+  - .
+  - '-'
+  - ESC
+  - LGUI
+  - NUMBER
+  - SPACE
+  - RET
+  - SYMBOL
+  - RALT
   NUMBER:
   - TAB
   - '1'
