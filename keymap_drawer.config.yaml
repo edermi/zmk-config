@@ -117,8 +117,8 @@ parse_config:
     '&kp LC(LS(LA(LG(DE_V))))': {t: Velo, h: V}
     '&kp LC(LS(LA(LG(DE_M))))': {t: Spotify, h: M}
     '&kp LC(LS(LA(LG(DE_G))))': {t: Chrome, h: G}
-# Home row (key positions 14-19, 22-27) tinted; F (18) and J (23) carry the homing bumps.
+# Finger rest positions on the home row (A S D F, J K L ?: key positions 15-18, 23-26) tinted; F (18) and J (23) carry the homing bumps.
 draw_config:
   svg_extra_style: |
-    g.keypos-14 > rect.key, g.keypos-15 > rect.key, g.keypos-16 > rect.key, g.keypos-17 > rect.key, g.keypos-18 > rect.key, g.keypos-19 > rect.key, g.keypos-22 > rect.key, g.keypos-23 > rect.key, g.keypos-24 > rect.key, g.keypos-25 > rect.key, g.keypos-26 > rect.key, g.keypos-27 > rect.key { fill: #dfeaf7; }
+    g.keypos-15 > rect.key, g.keypos-16 > rect.key, g.keypos-17 > rect.key, g.keypos-18 > rect.key, g.keypos-23 > rect.key, g.keypos-24 > rect.key, g.keypos-25 > rect.key, g.keypos-26 > rect.key { fill: #dfeaf7; }
     g.keypos-18 > rect.key, g.keypos-23 > rect.key { fill: #b9d2f0; stroke: #3b6ea8; stroke-width: 2.5; }
