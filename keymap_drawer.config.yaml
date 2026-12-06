@@ -99,3 +99,10 @@ parse_config:
     '&num_layer': NUMBER
     '&sym_layer': SYMBOL
     '&app_switch': APPS
+    '&esc_lock LC(LG(Q)) ESC': {t: ESC, h: Lock 1s}
+    '&kp F13': {t: Shot, h: Clip}
+    '&kp F14': {t: Shot, h: Edit}
+    '&kp LG(LEFT)': Line ←
+    '&kp LG(RIGHT)': Line →
+    '&kp LA(LEFT)': Word ←
+    '&kp LA(RIGHT)': Word →

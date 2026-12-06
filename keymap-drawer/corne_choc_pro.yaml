@@ -40,7 +40,7 @@ layers:
   - ','
   - .
   - '-'
-  - ESC
+  - {t: ESC, h: Lock 1s}
   - LGUI
   - NUMBER
   - SPACE
@@ -66,26 +66,26 @@ layers:
   - {t: BT, h: '0'}
   - {t: BT, h: '1'}
   - {t: BT, h: '2'}
-  - {t: BT, h: '3'}
-  - {t: BT, h: '4'}
+  - {t: Shot, h: Clip}
+  - {t: Shot, h: Edit}
   - LALT
   - RALT
   - LEFT
   - DOWN
   - UP
   - RIGHT
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - Line ←
+  - Line →
   - LSHFT
   - BT CLR
   - RGB TOG
   - RESET
   - BOOT
   - ''
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - Word ←
+  - PG DN
+  - PG UP
+  - Word →
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - LGUI
@@ -108,7 +108,7 @@ layers:
   - '*'
   - (
   - )
-  - BSPC
+  - DEL
   - LCTRL
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
