@@ -26,4 +26,4 @@ jobs:
           tag="fw-$(date -u +%Y%m%d-%H%M)-${GITHUB_SHA::7}"
           gh release create "$tag" firmware/* --target "$GITHUB_SHA" --latest \
             --title "$tag" \
-            --notes "Built from ${GITHUB_SHA}. Flash the right half first, then the left. Layout: https://github.com/${GITHUB_REPOSITORY}/blob/main/keymap-drawer/corne_choc_pro.svg"
+            --notes "Built from ${GITHUB_SHA}. Flash the left half first, then the right (the right is the central). Keymap-only changes: the right half alone. Layout: https://github.com/${GITHUB_REPOSITORY}/blob/main/keymap-drawer/corne_choc_pro.svg"

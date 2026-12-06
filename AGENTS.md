@@ -1,6 +1,6 @@
 # zmk-config
 
-Michael's ZMK config for the Keebart **Corne Choc Pro BT, 6-column** (board `corne_choc_pro`, left half = central, Sharp memory display shield `sharp_mip`). Fork of `Keebart/zmk-config`; the other keyboards in it are Keebart's and stay untouched so upstream merges stay clean. `CLAUDE.md` is a symlink to this file; edit this one.
+Michael's ZMK config for the Keebart **Corne Choc Pro BT, 6-column** (board `corne_choc_pro`, **right half = central**, Sharp memory display shield `sharp_mip`, only fitted on the right). Fork of `Keebart/zmk-config`; the other keyboards in it are Keebart's and stay untouched so upstream merges stay clean. `CLAUDE.md` is a symlink to this file; edit this one.
 
 ## First: is everything current?
 
@@ -51,6 +51,8 @@ Python 3.13 matters: under 3.11 uv resolves an old keymap-drawer that crashes on
 3. **Draw keymap** commits `keymap-drawer/corne_choc_pro.svg` + `.yaml` back to `main` when the keymap changes, so local `main` is behind after every push: the agent runs `git pull --rebase` itself before its next commit (step one above).
 4. Follow up with `gh run list -L 3` and `gh run view <id> --log-failed`.
 
-Flash: right half first, then left (double-tap reset, copy the `.uf2`). Bootloader key: NUMBER layer (hold the left `&mo 1` thumb), bottom row `BOOT`.
+Flash: left half first, then right (double-tap reset, copy the `.uf2`). Keymap changes only need the right half (the central runs the keymap); `.conf` changes need both. Bootloader keys: NUMBER layer (hold the left `&mo 1` thumb), bottom row: `BOOT` at the left half's V puts the left half in the bootloader, `BOOT` at the right corner (Esc position) the right half (`&bootloader` runs on the half it sits on).
+
+Split roles are swapped against Keebart's default by decision: the display is only fitted on the right, and only the central knows layer, host connection, profile and WPM. `build.yaml` sets `CONFIG_ZMK_SPLIT_ROLE_CENTRAL` per half via `cmake-args` (left `n`, right `y`), so `boards/` stays Keebart's. Consequences: the right half pairs with the Mac and talks USB, its battery drains faster; the left knobs are peripheral sensors (relayed in v0.3). Changing roles again needs `corne_choc_pro_bt_settings_reset_*` on both halves (release files), then the normal firmware, then removing and re-pairing the keyboard on the Mac.
 
 ZMK Studio is off by decision (`CONFIG_ZMK_STUDIO=n` in the `.conf`, no Studio snippet in `build.yaml`, no `&studio_unlock` key): Michael describes changes, the agent edits the `.keymap`. With Studio on, runtime edits would be saved on the keyboard and override every flashed keymap. Keebart merges that re-add Studio to `build.yaml` or the keymap get it taken out again.

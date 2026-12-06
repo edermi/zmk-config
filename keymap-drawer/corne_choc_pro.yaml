@@ -87,7 +87,7 @@ layers:
   - PG UP
   - Word →
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - BOOT
   - LGUI
   - {t: ▽, type: trans}
   - SPACE

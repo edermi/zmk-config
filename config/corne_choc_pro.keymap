@@ -154,14 +154,14 @@
             // -----------------------------------------------------------------------------------------
             // |  TAB |  1  |  2  |  3  |  4  |  5    |  LCTRL | RCTRL |  6  |  7  |  8  |  9  |  0  | BSPC |
             // | CTRL | BT1 | BT2 | BT3 | SHOT| EDIT  |  LALT  | RALT  | LFT | DWN |  UP | RGT | LINE<| LINE>|
-            // | SHFT | BTCR| RGB | RST | BOOT|       |        |       |WORD<| PGDN| PGUP|WORD>|     |      |
+            // | SHFT | BTCR| RGB | RST | BOOT|       |        |       |WORD<| PGDN| PGUP|WORD>|     | BOOT |
             // SHOT = F13 (Vorssaint: area to clipboard), EDIT = F14 (Vorssaint: edit latest screenshot); LINE = Cmd+arrow, WORD = Option+arrow
             //                    | GUI |     | SPC   |        | ENT   |     | ALT |
 
             bindings = <
 &kp TAB    &kp DE_N1     &kp DE_N2        &kp DE_N3     &kp DE_N4     &kp DE_N5       &kp LCTRL  &kp RCTRL  &kp DE_N6  &kp DE_N7  &kp DE_N8  &kp DE_N9  &kp DE_N0  &kp BSPC
 &kp LCTRL  &bt BT_SEL 0  &bt BT_SEL 1     &bt BT_SEL 2  &kp F13       &kp F14         &kp LALT   &kp RALT   &kp LEFT   &kp DOWN   &kp UP     &kp RIGHT  &kp LG(LEFT)  &kp LG(RIGHT)
-&kp LSHFT  &bt BT_CLR    &rgb_ug RGB_TOG  &sys_reset    &bootloader   &none                                 &kp LA(LEFT)  &kp PG_DN  &kp PG_UP  &kp LA(RIGHT)  &trans  &trans
+&kp LSHFT  &bt BT_CLR    &rgb_ug RGB_TOG  &sys_reset    &bootloader   &none                                 &kp LA(LEFT)  &kp PG_DN  &kp PG_UP  &kp LA(RIGHT)  &trans  &bootloader
                                           &kp LGUI      &trans        &kp SPACE                             &kp LGUI   &trans     &kp SPACE
             >;
         };
