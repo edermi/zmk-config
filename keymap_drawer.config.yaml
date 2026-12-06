@@ -99,6 +99,8 @@ parse_config:
     '&num_layer': NUMBER
     '&sym_layer': SYMBOL
     '&app_switch': APPS
+    '&launch_from_num': LAUNCH
+    '&launch_from_sym': LAUNCH
     '&esc_lock LC(LG(Q)) ESC': {t: ESC, h: Lock 1s}
     '&kp F13': {t: Shot, h: Clip}
     '&kp F14': {t: Shot, h: Edit}

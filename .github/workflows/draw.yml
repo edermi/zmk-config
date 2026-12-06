@@ -16,4 +16,6 @@ jobs:
     uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@main
     with:
       keymap_patterns: config/corne_choc_pro.keymap
+      # APPS (knob 2's switcher layer) has no keys of its own: left out, the picture fits an A4 page
+      draw_args: "corne_choc_pro:'-s QWERTZ NUMBER SYMBOL LAUNCH'"
       fail_on_error: true

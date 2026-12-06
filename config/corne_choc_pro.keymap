@@ -19,6 +19,7 @@
 #define LED_BASE RGB_COLOR_HSB(200, 98, 20)
 #define LED_NUM  RGB_COLOR_HSB(120, 98, 20)
 #define LED_SYM  RGB_COLOR_HSB(30, 98, 20)
+#define LED_LAUNCH RGB_COLOR_HSB(290, 98, 20)
 
 // App launcher keys (layer LAUNCH): Ctrl+Option+Shift+Cmd + letter, bound in Vorssaint's Command Bar -> App shortcuts
 #define HYPER(key) LC(LS(LA(LG(key))))
@@ -100,6 +101,36 @@
                 ;
         };
 
+        // The second layer thumb while the first is held: same layer as alone (so the conditional LAUNCH layer
+        // comes on), but the LAUNCH color. Releasing either thumb goes back to the base color: the macros can't
+        // tell which thumb is still down, and base is never left stuck (only briefly wrong while one is held).
+        launch_from_num: launch_from_num {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings
+                = <&macro_press &mo 2>
+                , <&macro_tap &rgb_ug RGB_ON &rgb_ug LED_LAUNCH>
+                , <&macro_pause_for_release>
+                , <&macro_release &mo 2>
+                , <&macro_tap &rgb_ug LED_BASE &rgb_ug RGB_EFS_CMD 0>
+                ;
+        };
+        launch_from_sym: launch_from_sym {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings
+                = <&macro_press &mo 1>
+                , <&macro_tap &rgb_ug RGB_ON &rgb_ug LED_LAUNCH>
+                , <&macro_pause_for_release>
+                , <&macro_release &mo 1>
+                , <&macro_tap &rgb_ug LED_BASE &rgb_ug RGB_EFS_CMD 0>
+                ;
+        };
+
         // Knob 2 pressed: hold Command and the APPS layer, whose knob 2 turns Tab / Shift+Tab, so the
         // Command-Tab switcher (Vorssaint) shows and pages while the knob is down; releasing it picks the app.
         app_switch: app_switch {
@@ -162,7 +193,7 @@
 &kp TAB    &kp DE_N1     &kp DE_N2        &kp DE_N3     &kp DE_N4     &kp DE_N5       &kp LCTRL  &kp RCTRL  &kp DE_N6  &kp DE_N7  &kp DE_N8  &kp DE_N9  &kp DE_N0  &kp BSPC
 &kp LCTRL  &bt BT_SEL 0  &bt BT_SEL 1     &bt BT_SEL 2  &kp F13       &kp F14         &kp LALT   &kp RALT   &kp LEFT   &kp DOWN   &kp UP     &kp RIGHT  &kp LG(LEFT)  &kp LG(RIGHT)
 &kp LSHFT  &bt BT_CLR    &rgb_ug RGB_TOG  &sys_reset    &bootloader   &none                                 &kp LA(LEFT)  &kp PG_DN  &kp PG_UP  &kp LA(RIGHT)  &trans  &bootloader
-                                          &kp LGUI      &trans        &kp SPACE                             &kp LGUI   &trans     &kp SPACE
+                                          &kp LGUI      &trans        &kp SPACE                             &kp LGUI   &launch_from_num  &kp SPACE
             >;
         };
 
@@ -179,7 +210,7 @@
 &kp TAB    &kp DE_EXCL      &kp DE_AT        &kp DE_HASH  &kp DE_DLLR  &kp DE_PRCNT  &kp LCTRL  &kp RCTRL  &de_caret     &kp DE_AMPS   &kp DE_ASTRK  &kp DE_LPAR  &kp DE_RPAR  &kp DEL
 &kp LCTRL  &trans           &trans           &kp DE_DQT   &kp DE_SQT   &kp DE_SLASH  &kp LALT   &kp RALT   &kp DE_MINUS  &kp DE_EQUAL  &kp DE_LBKT   &kp DE_RBKT  &kp DE_BSLH  &de_grave
 &kp LSHFT  &kp DE_LT        &kp DE_GT        &kp DE_EURO  &kp DE_DEG   &kp DE_SECT                          &kp DE_UNDER  &kp DE_PLUS   &kp DE_LBRC   &kp DE_RBRC  &kp DE_PIPE  &de_tilde
-                                             &kp LGUI     &trans       &kp SPACE                            &kp RET       &trans        &kp RALT
+                                             &kp LGUI     &launch_from_sym  &kp SPACE                       &kp RET       &trans        &kp RALT
             >;
 
             // Knob 1 = previous / next song while SYMBOL is held; knob 2 falls through to the base layer.

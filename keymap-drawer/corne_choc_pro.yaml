@@ -92,7 +92,7 @@ layers:
   - {t: ▽, type: trans}
   - SPACE
   - LGUI
-  - {t: ▽, type: trans}
+  - LAUNCH
   - SPACE
   SYMBOL:
   - TAB
@@ -136,7 +136,7 @@ layers:
   - '|'
   - '~'
   - LGUI
-  - {t: ▽, type: trans}
+  - LAUNCH
   - SPACE
   - RET
   - {t: ▽, type: trans}
