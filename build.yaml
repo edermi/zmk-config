@@ -7,15 +7,17 @@
 #
 ---
 include:
-  # Roles swapped against Keebart's default: the right half (the one with the display) is the central,
+  # Roles swapped against Keebart's default: the right half (the only one with a display) is the central,
   # so the display shows layer, host connection and profile. See AGENTS.md.
+  # Left: no display fitted, so no display shield.
   - board: corne_choc_pro_left
-    shield: sharp_mip
     cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
     artifact-name: corne_choc_pro_bt_left
+  # Right: own display shield (boards/shields/mip_status), 3 BT profiles (pairing slots = profiles + 1
+  # for the left half), left half's battery fetched for the display.
   - board: corne_choc_pro_right
-    shield: sharp_mip
-    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y
+    shield: mip_status
+    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y -DCONFIG_BT_MAX_PAIRED=4 -DCONFIG_BT_MAX_CONN=4 -DCONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING=y
     artifact-name: corne_choc_pro_bt_right
   # Clears pairings and saved settings; flash, let it boot, then flash the normal firmware again.
   - board: corne_choc_pro_left

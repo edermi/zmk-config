@@ -1,0 +1,8 @@
+file_format: "1"
+id: mip_status
+name: Status display (Sharp MIP, central half)
+type: shield
+url: https://nicekeyboards.com/nice-view
+requires: [nice_view_header]
+features:
+  - display
