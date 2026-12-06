@@ -12,20 +12,20 @@ include:
   # Left: no display fitted, so no display shield.
   - board: corne_choc_pro_left
     cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
-    artifact-name: corne_choc_pro_bt_left
+    artifact-name: left
   # Right: own display shield (boards/shields/mip_status), 3 BT profiles (pairing slots = profiles + 1
   # for the left half), left half's battery fetched for the display.
   - board: corne_choc_pro_right
     shield: mip_status
     cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y -DCONFIG_BT_MAX_PAIRED=4 -DCONFIG_BT_MAX_CONN=4 -DCONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING=y
-    artifact-name: corne_choc_pro_bt_right
+    artifact-name: right
   # Clears pairings and saved settings; flash, let it boot, then flash the normal firmware again.
   - board: corne_choc_pro_left
     shield: settings_reset
-    artifact-name: corne_choc_pro_bt_settings_reset_left
+    artifact-name: RESET-left
   - board: corne_choc_pro_right
     shield: settings_reset
-    artifact-name: corne_choc_pro_bt_settings_reset_right
+    artifact-name: RESET-right
 
 #  - board: corne_choc_pro_5col_left
 #    snippet: studio-rpc-usb-uart
