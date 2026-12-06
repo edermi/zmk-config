@@ -96,3 +96,5 @@ parse_config:
     '&de_caret': ^
     '&de_grave': '`'
     '&de_tilde': '~'
+    '&num_layer': NUMBER
+    '&sym_layer': SYMBOL

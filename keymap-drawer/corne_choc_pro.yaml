@@ -17,7 +17,7 @@ layers:
   - BSPC
   - LCTRL
   - {t: A, h: ä}
-  - S
+  - {t: S, h: ß}
   - D
   - F
   - G
@@ -89,7 +89,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - LGUI
-  - {type: held}
+  - {t: ▽, type: trans}
   - SPACE
   - LGUI
   - {t: ▽, type: trans}
@@ -110,11 +110,11 @@ layers:
   - )
   - BSPC
   - LCTRL
-  - RGB HUD
-  - RGB HUI
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - '"'
+  - ''''
+  - /
   - LALT
   - RALT
   - '-'
@@ -124,11 +124,11 @@ layers:
   - \
   - '`'
   - LSHFT
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - <
+  - '>'
+  - €
+  - °
+  - §
   - _
   - +
   - '{'
@@ -139,5 +139,5 @@ layers:
   - {t: ▽, type: trans}
   - SPACE
   - RET
-  - {type: held}
+  - {t: ▽, type: trans}
   - RALT

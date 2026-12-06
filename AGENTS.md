@@ -27,6 +27,7 @@ gh release view -R actions/download-artifact --json tagName -q .tagName
 - The header include sits in `#ifndef KEYMAP_DRAWER`, so keymap-drawer sees the `DE_*` names and draws the character instead of the expanded US code. A new `DE_*` name without a legend shows as its bare name: add it to `zmk_keycode_map` in `keymap_drawer.config.yaml` (that map replaces keymap-drawer's default, which is why the defaults are repeated there).
 - Key positions (combos, `hold-trigger-key-positions`): index into a layer's `bindings`, 46 keys. Row 0 is 0–13 (6, 7 are the inner keys MUTE/PP), row 1 is 14–27 (20, 21 inner), row 2 is 28–39, thumbs 40–45. `keymap-drawer/corne_choc_pro.yaml` lists them in order.
 - Keep the ASCII comment above each layer's `bindings` in step with the bindings.
+- LEDs (23 per half, one per key, driven as one underglow strip: ZMK v0.3 has no per-key or per-layer color of its own): the layer thumbs are the macros `&num_layer` / `&sym_layer`, which set the layer's color while held and restore the base color plus the solid effect on release. Colors and brightness are the `LED_*` defines at the top of the keymap; no hue or brightness keys, the macros would overwrite them. A new layer that should have a color gets the same kind of macro. The LEDs go off after `CONFIG_ZMK_IDLE_TIMEOUT` (5 s, per half) and come back on the next key press; there is no dim stage by decision (it would need an own C module).
 
 ## Check before committing
 
