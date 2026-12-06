@@ -205,10 +205,10 @@
 
             // Active while NUMBER and SYMBOL are both held. Each app sits on its initial letter:
             // T Tuta Mail, O Obsidian, P PrusaSlicer, S Signal, D Finder (Dateien), F Firefox, H herdr,
-            // C Claude, V Velocidrone, M Spotify (Musik). Pressing it again while the app is in front hides it.
+            // G Chrome (Google), C Claude, V Velocidrone, M Spotify (Musik). Pressing it again while the app is in front hides it.
             bindings = <
 &none  &none  &none  &none  &none  &kp HYPER(DE_T)  &none  &none  &none  &none  &none  &kp HYPER(DE_O)  &kp HYPER(DE_P)  &none
-&none  &none  &kp HYPER(DE_S)  &kp HYPER(DE_D)  &kp HYPER(DE_F)  &none  &none  &none  &kp HYPER(DE_H)  &none  &none  &none  &none  &none
+&none  &none  &kp HYPER(DE_S)  &kp HYPER(DE_D)  &kp HYPER(DE_F)  &kp HYPER(DE_G)  &none  &none  &kp HYPER(DE_H)  &none  &none  &none  &none  &none
 &none  &none  &none  &kp HYPER(DE_C)  &kp HYPER(DE_V)  &none                  &none  &kp HYPER(DE_M)  &none  &none  &none  &none
                         &trans  &trans  &trans                  &trans  &trans  &trans
             >;

@@ -208,7 +208,7 @@ layers:
   - {t: Signal, h: S}
   - {t: Finder, h: D}
   - {t: Firefox, h: F}
-  - ''
+  - {t: Chrome, h: G}
   - ''
   - ''
   - {t: herdr, h: H}

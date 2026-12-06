@@ -116,3 +116,4 @@ parse_config:
     '&kp LC(LS(LA(LG(DE_C))))': {t: Claude, h: C}
     '&kp LC(LS(LA(LG(DE_V))))': {t: Velo, h: V}
     '&kp LC(LS(LA(LG(DE_M))))': {t: Spotify, h: M}
+    '&kp LC(LS(LA(LG(DE_G))))': {t: Chrome, h: G}
