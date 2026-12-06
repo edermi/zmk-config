@@ -141,7 +141,7 @@
             // |  TAB |  1  |  2  |  3  |  4  |  5    |  LCTRL | RCTRL |  6  |  7  |  8  |  9  |  0  | BSPC |
             // | CTRL | BT1 | BT2 | BT3 | SHOT| EDIT  |  LALT  | RALT  | LFT | DWN |  UP | RGT | LINE<| LINE>|
             // | SHFT | BTCR| RGB | RST | BOOT|       |        |       |WORD<| PGDN| PGUP|WORD>|     |      |
-            // SHOT = F13 (Vorssaint: area to clipboard), EDIT = F14 (Vorssaint: area to editor); LINE = Cmd+arrow, WORD = Option+arrow
+            // SHOT = F13 (Vorssaint: area to clipboard), EDIT = F14 (Vorssaint: edit latest screenshot); LINE = Cmd+arrow, WORD = Option+arrow
             //                    | GUI |     | SPC   |        | ENT   |     | ALT |
 
             bindings = <
