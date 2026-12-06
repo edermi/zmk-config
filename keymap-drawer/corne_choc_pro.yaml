@@ -188,3 +188,50 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
+  LAUNCH:
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: Tuta, h: T}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: Obsidian, h: O}
+  - {t: Prusa, h: P}
+  - ''
+  - ''
+  - ''
+  - {t: Signal, h: S}
+  - {t: Finder, h: D}
+  - {t: Firefox, h: F}
+  - ''
+  - ''
+  - ''
+  - {t: herdr, h: H}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: Claude, h: C}
+  - {t: Velo, h: V}
+  - ''
+  - ''
+  - {t: Spotify, h: M}
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}

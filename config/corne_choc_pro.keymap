@@ -20,6 +20,9 @@
 #define LED_NUM  RGB_COLOR_HSB(120, 98, 20)
 #define LED_SYM  RGB_COLOR_HSB(30, 98, 20)
 
+// App launcher keys (layer LAUNCH): Ctrl+Option+Shift+Cmd + letter, bound in Vorssaint's Command Bar -> App shortcuts
+#define HYPER(key) LC(LS(LA(LG(key))))
+
 / {
     chosen { zmk,physical-layout = &default_layout; };
 };
@@ -112,6 +115,15 @@
         };
     };
 
+    // NUMBER and SYMBOL held together = LAUNCH
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        launch {
+            if-layers = <1 2>;
+            then-layer = <4>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -169,6 +181,9 @@
 &kp LSHFT  &kp DE_LT        &kp DE_GT        &kp DE_EURO  &kp DE_DEG   &kp DE_SECT                          &kp DE_UNDER  &kp DE_PLUS   &kp DE_LBRC   &kp DE_RBRC  &kp DE_PIPE  &de_tilde
                                              &kp LGUI     &trans       &kp SPACE                            &kp RET       &trans        &kp RALT
             >;
+
+            // Knob 1 = previous / next song while SYMBOL is held; knob 2 falls through to the base layer.
+            sensor-bindings = <&inc_dec_kp C_PREV C_NEXT>;
         };
 
         apps_layer {
@@ -183,6 +198,20 @@
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp LS(TAB) TAB>;
+        };
+
+        launch_layer {
+            display-name = "LAUNCH";
+
+            // Active while NUMBER and SYMBOL are both held. Each app sits on its initial letter:
+            // T Tuta Mail, O Obsidian, P PrusaSlicer, S Signal, D Finder (Dateien), F Firefox, H herdr,
+            // C Claude, V Velocidrone, M Spotify (Musik). Pressing it again while the app is in front hides it.
+            bindings = <
+&none  &none  &none  &none  &none  &kp HYPER(DE_T)  &none  &none  &none  &none  &none  &kp HYPER(DE_O)  &kp HYPER(DE_P)  &none
+&none  &none  &kp HYPER(DE_S)  &kp HYPER(DE_D)  &kp HYPER(DE_F)  &none  &none  &none  &kp HYPER(DE_H)  &none  &none  &none  &none  &none
+&none  &none  &none  &kp HYPER(DE_C)  &kp HYPER(DE_V)  &none                  &none  &kp HYPER(DE_M)  &none  &none  &none  &none
+                        &trans  &trans  &trans                  &trans  &trans  &trans
+            >;
         };
     };
 };

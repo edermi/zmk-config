@@ -106,3 +106,13 @@ parse_config:
     '&kp LG(RIGHT)': Line →
     '&kp LA(LEFT)': Word ←
     '&kp LA(RIGHT)': Word →
+    '&kp LC(LS(LA(LG(DE_T))))': {t: Tuta, h: T}
+    '&kp LC(LS(LA(LG(DE_O))))': {t: Obsidian, h: O}
+    '&kp LC(LS(LA(LG(DE_P))))': {t: Prusa, h: P}
+    '&kp LC(LS(LA(LG(DE_S))))': {t: Signal, h: S}
+    '&kp LC(LS(LA(LG(DE_D))))': {t: Finder, h: D}
+    '&kp LC(LS(LA(LG(DE_F))))': {t: Firefox, h: F}
+    '&kp LC(LS(LA(LG(DE_H))))': {t: herdr, h: H}
+    '&kp LC(LS(LA(LG(DE_C))))': {t: Claude, h: C}
+    '&kp LC(LS(LA(LG(DE_V))))': {t: Velo, h: V}
+    '&kp LC(LS(LA(LG(DE_M))))': {t: Spotify, h: M}
