@@ -23,6 +23,8 @@ gh release view -R actions/download-artifact --json tagName -q .tagName
 - Settings (sleep, RGB, name …): `config/corne_choc_pro.conf`.
 - Never `boards/`: Keebart's hardware definitions. The `.keymap` copies there are board defaults that `config/` overrides.
 - Check behaviors and syntax against zmk.dev for the pinned ZMK version, not newer ZMK or QMK.
+- The host is macOS with the input layout "German" (QWERTZ). Every character is a `DE_*` code from `config/keys_de_mac.h` (`&kp DE_Z`, `&kp DE_AT`, `&kp DE_U_UMLAUT`), never a plain US code like `&kp Z` or `&kp AT`: those come out as different characters on a German Mac. Non-character keys (`TAB`, `BSPC`, `RET`, arrows, modifiers, media) stay plain. The header is generated from macOS's own layout data: `swift scripts/gen-keys-de-mac.swift > config/keys_de_mac.h`; a missing character goes into that script's list, never by hand into the header. `^`, `` ` `` and `~` are dead keys on macOS: as characters they are the macros `&de_caret`, `&de_grave`, `&de_tilde` (key + space).
+- The header include sits in `#ifndef KEYMAP_DRAWER`, so keymap-drawer sees the `DE_*` names and draws the character instead of the expanded US code. A new `DE_*` name without a legend shows as its bare name: add it to `zmk_keycode_map` in `keymap_drawer.config.yaml` (that map replaces keymap-drawer's default, which is why the defaults are repeated there).
 - Key positions (combos, `hold-trigger-key-positions`): index into a layer's `bindings`, 46 keys. Row 0 is 0–13 (6, 7 are the inner keys MUTE/PP), row 1 is 14–27 (20, 21 inner), row 2 is 28–39, thumbs 40–45. `keymap-drawer/corne_choc_pro.yaml` lists them in order.
 - Keep the ASCII comment above each layer's `bindings` in step with the bindings.
 
