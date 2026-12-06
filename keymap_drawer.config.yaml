@@ -98,3 +98,4 @@ parse_config:
     '&de_tilde': '~'
     '&num_layer': NUMBER
     '&sym_layer': SYMBOL
+    '&app_switch': APPS
