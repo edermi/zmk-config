@@ -91,8 +91,22 @@ parse_config:
     EM_DASH: —
     ELLIPSIS: …
   raw_binding_map:
-    '&sys_reset': RESET
-    '&bootloader': BOOT
+    '&boot_hold 0 0': {t: '', h: BOOT 1s}
+    '&boot_tilde 0 0': {t: '~', h: BOOT 1s}
+    # Shifted characters (macOS German) where Shift gives something else than the capital: small legend on top
+    '&kp DE_COMMA': {t: ',', s: ;}
+    '&kp DE_DOT': {t: ., s: ':'}
+    '&kp DE_MINUS': {t: '-', s: _}
+    '&kp DE_N1': {t: '1', s: '!'}
+    '&kp DE_N2': {t: '2', s: '"'}
+    '&kp DE_N3': {t: '3', s: §}
+    '&kp DE_N4': {t: '4', s: $}
+    '&kp DE_N5': {t: '5', s: '%'}
+    '&kp DE_N6': {t: '6', s: '&'}
+    '&kp DE_N7': {t: '7', s: /}
+    '&kp DE_N8': {t: '8', s: (}
+    '&kp DE_N9': {t: '9', s: )}
+    '&kp DE_N0': {t: '0', s: '='}
     '&de_caret': ^
     '&de_grave': '`'
     '&de_tilde': '~'
