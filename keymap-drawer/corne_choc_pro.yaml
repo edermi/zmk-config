@@ -37,9 +37,9 @@ layers:
   - B
   - N
   - M
-  - ','
-  - .
-  - '-'
+  - {t: ',', s: ;}
+  - {t: ., s: ':'}
+  - {t: '-', s: _}
   - {t: ESC, h: Lock 1s}
   - LGUI
   - NUMBER
@@ -49,18 +49,18 @@ layers:
   - RALT
   NUMBER:
   - TAB
-  - '1'
-  - '2'
-  - '3'
-  - '4'
-  - '5'
+  - {t: '1', s: '!'}
+  - {t: '2', s: '"'}
+  - {t: '3', s: §}
+  - {t: '4', s: $}
+  - {t: '5', s: '%'}
   - LCTRL
   - RCTRL
-  - '6'
-  - '7'
-  - '8'
-  - '9'
-  - '0'
+  - {t: '6', s: '&'}
+  - {t: '7', s: /}
+  - {t: '8', s: (}
+  - {t: '9', s: )}
+  - {t: '0', s: '='}
   - BSPC
   - LCTRL
   - {t: BT, h: '0'}
@@ -79,15 +79,15 @@ layers:
   - LSHFT
   - BT CLR
   - RGB TOG
-  - RESET
-  - BOOT
-  - ''
+  - Copy
+  - Paste
+  - {h: BOOT 1s}
   - Word ←
   - PG DN
   - PG UP
   - Word →
-  - {t: ▽, type: trans}
-  - BOOT
+  - Prev
+  - Next
   - LGUI
   - {t: ▽, type: trans}
   - SPACE
@@ -110,14 +110,14 @@ layers:
   - )
   - DEL
   - LCTRL
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - ;
+  - ':'
   - '"'
   - ''''
   - /
   - LALT
   - RALT
-  - '-'
+  - {t: '-', s: _}
   - '='
   - '['
   - ']'
@@ -134,7 +134,7 @@ layers:
   - '{'
   - '}'
   - '|'
-  - '~'
+  - {t: '~', h: BOOT 1s}
   - LGUI
   - LAUNCH
   - SPACE
