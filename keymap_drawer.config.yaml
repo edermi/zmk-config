@@ -124,6 +124,8 @@ parse_config:
     '&kp LA(RIGHT)': Word →
     '&kp LG(DE_C)': Copy
     '&kp LG(DE_V)': Paste
+    '&kp C_PREV': Prev
+    '&kp C_NEXT': Next
     '&kp LC(LS(LA(LG(DE_T))))': {t: Tuta, h: T}
     '&kp LC(LS(LA(LG(DE_O))))': {t: Obsidian, h: O}
     '&kp LC(LS(LA(LG(DE_P))))': {t: Prusa, h: P}

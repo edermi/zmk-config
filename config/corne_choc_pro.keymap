@@ -203,7 +203,7 @@
             // -----------------------------------------------------------------------------------------
             // |  TAB |  1  |  2  |  3  |  4  |  5    |  LCTRL | RCTRL |  6  |  7  |  8  |  9  |  0  | BSPC |
             // | CTRL | BT1 | BT2 | BT3 | SHOT| EDIT  |  LALT  | RALT  | LFT | DWN |  UP | RGT | LINE<| LINE>|
-            // | SHFT | BTCR| RGB | COPY|PASTE| BOOT  |        |       |WORD<| PGDN| PGUP|WORD>|     |      |
+            // | SHFT | BTCR| RGB | COPY|PASTE| BOOT  |        |       |WORD<| PGDN| PGUP|WORD>| PREV| NEXT |
             // COPY/PASTE = Cmd+C/V, so NUMBER held instead of GUI still copies. BOOT = left half, hold 1 s.
             // SHOT = F13 (Vorssaint: area to clipboard), EDIT = F14 (Vorssaint: edit latest screenshot); LINE = Cmd+arrow, WORD = Option+arrow
             //                    | GUI |     | SPC   |        | ENT   |     | ALT |
@@ -211,7 +211,7 @@
             bindings = <
 &kp TAB    &kp DE_N1     &kp DE_N2        &kp DE_N3     &kp DE_N4     &kp DE_N5       &kp LCTRL  &kp RCTRL  &kp DE_N6  &kp DE_N7  &kp DE_N8  &kp DE_N9  &kp DE_N0  &kp BSPC
 &kp LCTRL  &bt BT_SEL 0  &bt BT_SEL 1     &bt BT_SEL 2  &kp F13       &kp F14         &kp LALT   &kp RALT   &kp LEFT   &kp DOWN   &kp UP     &kp RIGHT  &kp LG(LEFT)  &kp LG(RIGHT)
-&kp LSHFT  &bt BT_CLR    &rgb_ug RGB_TOG  &kp LG(DE_C)  &kp LG(DE_V)  &boot_hold 0 0                                 &kp LA(LEFT)  &kp PG_DN  &kp PG_UP  &kp LA(RIGHT)  &trans  &trans
+&kp LSHFT  &bt BT_CLR    &rgb_ug RGB_TOG  &kp LG(DE_C)  &kp LG(DE_V)  &boot_hold 0 0                                 &kp LA(LEFT)  &kp PG_DN  &kp PG_UP  &kp LA(RIGHT)  &kp C_PREV  &kp C_NEXT
                                           &kp LGUI      &trans        &kp SPACE                             &kp LGUI   &launch_from_num  &kp SPACE
             >;
         };
