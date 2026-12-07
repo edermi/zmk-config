@@ -185,14 +185,15 @@
             // -----------------------------------------------------------------------------------------
             // |  TAB |  1  |  2  |  3  |  4  |  5    |  LCTRL | RCTRL |  6  |  7  |  8  |  9  |  0  | BSPC |
             // | CTRL | BT1 | BT2 | BT3 | SHOT| EDIT  |  LALT  | RALT  | LFT | DWN |  UP | RGT | LINE<| LINE>|
-            // | SHFT | BTCR| RGB | RST | BOOT|       |        |       |WORD<| PGDN| PGUP|WORD>|     | BOOT |
+            // | SHFT | BTCR| RGB | COPY|PASTE|       |        |       |WORD<| PGDN| PGUP|WORD>|     |      |
+            // COPY/PASTE = Cmd+C/V, so NUMBER held instead of GUI still copies. RESET and BOOT are on LAUNCH.
             // SHOT = F13 (Vorssaint: area to clipboard), EDIT = F14 (Vorssaint: edit latest screenshot); LINE = Cmd+arrow, WORD = Option+arrow
             //                    | GUI |     | SPC   |        | ENT   |     | ALT |
 
             bindings = <
 &kp TAB    &kp DE_N1     &kp DE_N2        &kp DE_N3     &kp DE_N4     &kp DE_N5       &kp LCTRL  &kp RCTRL  &kp DE_N6  &kp DE_N7  &kp DE_N8  &kp DE_N9  &kp DE_N0  &kp BSPC
 &kp LCTRL  &bt BT_SEL 0  &bt BT_SEL 1     &bt BT_SEL 2  &kp F13       &kp F14         &kp LALT   &kp RALT   &kp LEFT   &kp DOWN   &kp UP     &kp RIGHT  &kp LG(LEFT)  &kp LG(RIGHT)
-&kp LSHFT  &bt BT_CLR    &rgb_ug RGB_TOG  &sys_reset    &bootloader   &none                                 &kp LA(LEFT)  &kp PG_DN  &kp PG_UP  &kp LA(RIGHT)  &trans  &bootloader
+&kp LSHFT  &bt BT_CLR    &rgb_ug RGB_TOG  &kp LG(DE_C)  &kp LG(DE_V)  &none                                 &kp LA(LEFT)  &kp PG_DN  &kp PG_UP  &kp LA(RIGHT)  &trans  &trans
                                           &kp LGUI      &trans        &kp SPACE                             &kp LGUI   &launch_from_num  &kp SPACE
             >;
         };
@@ -202,13 +203,13 @@
 
             // -----------------------------------------------------------------------------------------
             // |  TAB |  !  |  @  |  #  |  $  |  %  | LCTRL | RCTRL |  ^  |  &  |  *  |  (  |  )  | DEL  |
-            // | CTRL |     |     |  "  |  '  |  /  |  LALT | RALT  |  -  |  =  |  [  |  ]  |  \  |  `   |
+            // | CTRL |  ;  |  :  |  "  |  '  |  /  |  LALT | RALT  |  -  |  =  |  [  |  ]  |  \  |  `   |
             // | SHFT |  <  |  >  |  €  |  °  |  §  |               |  _  |  +  |  {  |  }  | "|" |  ~   |
             //                    | GUI |     | SPC |               | ENT |     | ALT |
 
             bindings = <
 &kp TAB    &kp DE_EXCL      &kp DE_AT        &kp DE_HASH  &kp DE_DLLR  &kp DE_PRCNT  &kp LCTRL  &kp RCTRL  &de_caret     &kp DE_AMPS   &kp DE_ASTRK  &kp DE_LPAR  &kp DE_RPAR  &kp DEL
-&kp LCTRL  &trans           &trans           &kp DE_DQT   &kp DE_SQT   &kp DE_SLASH  &kp LALT   &kp RALT   &kp DE_MINUS  &kp DE_EQUAL  &kp DE_LBKT   &kp DE_RBKT  &kp DE_BSLH  &de_grave
+&kp LCTRL  &kp DE_SEMI      &kp DE_COLON     &kp DE_DQT   &kp DE_SQT   &kp DE_SLASH  &kp LALT   &kp RALT   &kp DE_MINUS  &kp DE_EQUAL  &kp DE_LBKT   &kp DE_RBKT  &kp DE_BSLH  &de_grave
 &kp LSHFT  &kp DE_LT        &kp DE_GT        &kp DE_EURO  &kp DE_DEG   &kp DE_SECT                          &kp DE_UNDER  &kp DE_PLUS   &kp DE_LBRC   &kp DE_RBRC  &kp DE_PIPE  &de_tilde
                                              &kp LGUI     &launch_from_sym  &kp SPACE                       &kp RET       &trans        &kp RALT
             >;
@@ -237,10 +238,12 @@
             // Active while NUMBER and SYMBOL are both held. Each app sits on its initial letter:
             // T Tuta Mail, O Obsidian, P PrusaSlicer, S Signal, D Finder (Dateien), F Firefox, H herdr,
             // G Chrome (Google), C Claude, V Velocidrone, M Spotify (Musik). Pressing it again while the app is in front hides it.
+            // Outer column, away from the app letters: RESET (left half) on the left Ctrl key, BOOT on both bottom corners
+            // (Shift left, Esc right); each runs on the half it sits on.
             bindings = <
 &none  &none  &none  &none  &none  &kp HYPER(DE_T)  &none  &none  &none  &none  &none  &kp HYPER(DE_O)  &kp HYPER(DE_P)  &none
-&none  &none  &kp HYPER(DE_S)  &kp HYPER(DE_D)  &kp HYPER(DE_F)  &kp HYPER(DE_G)  &none  &none  &kp HYPER(DE_H)  &none  &none  &none  &none  &none
-&none  &none  &none  &kp HYPER(DE_C)  &kp HYPER(DE_V)  &none                  &none  &kp HYPER(DE_M)  &none  &none  &none  &none
+&sys_reset  &none  &kp HYPER(DE_S)  &kp HYPER(DE_D)  &kp HYPER(DE_F)  &kp HYPER(DE_G)  &none  &none  &kp HYPER(DE_H)  &none  &none  &none  &none  &none
+&bootloader  &none  &none  &kp HYPER(DE_C)  &kp HYPER(DE_V)  &none                  &none  &kp HYPER(DE_M)  &none  &none  &none  &bootloader
                         &trans  &trans  &trans                  &trans  &trans  &trans
             >;
         };
